@@ -1,0 +1,7 @@
+node_modules/
+.auth/
+env/.env.local
+/reports/*
+!/reports/sample-run/
+*.log
+.DS_Store

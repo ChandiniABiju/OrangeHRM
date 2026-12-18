@@ -1,0 +1,35 @@
+{
+  "name": "orangehrm-playwright-automation",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript automation of the OrangeHRM employee lifecycle",
+  "scripts": {
+    "test": "playwright test",
+    "test:qa": "cross-env TEST_ENV=qa playwright test",
+    "test:staging": "cross-env TEST_ENV=staging playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:e2e": "playwright test --grep @e2e",
+    "test:auth": "playwright test --grep @auth",
+    "test:employee": "playwright test --grep @employee",
+    "test:rbac": "playwright test --grep @rbac",
+    "test:headed": "cross-env HEADLESS=false playwright test --workers=1",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('reports',{recursive:true,force:true})\""
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.6",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.9",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

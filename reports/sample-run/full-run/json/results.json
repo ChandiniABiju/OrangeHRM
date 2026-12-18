@@ -1,0 +1,1179 @@
+{
+  "config": {
+    "configFile": "D:\\Orange HRM\\playwright.config.ts",
+    "rootDir": "D:/Orange HRM/tests",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "environment": "qa",
+      "baseURL": "https://opensource-demo.orangehrmlive.com",
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "./reports/html",
+          "open": "never"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "./reports/junit/results.xml"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "./reports/json/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "D:/Orange HRM/reports/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "environment": "qa",
+          "baseURL": "https://opensource-demo.orangehrmlive.com",
+          "actualWorkers": 2
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "D:/Orange HRM/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.setup\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "D:/Orange HRM/reports/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "environment": "qa",
+          "baseURL": "https://opensource-demo.orangehrmlive.com",
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/Orange HRM/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "setup\\auth.setup.ts",
+      "file": "setup/auth.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "authenticate as admin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5998,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-30T17:42:43.869Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e717b06d8d484d1cd946-1b0acd6caf392142eb6b",
+          "file": "setup/auth.setup.ts",
+          "line": 6,
+          "column": 6
+        }
+      ]
+    },
+    {
+      "title": "auth\\login.spec.ts",
+      "file": "auth/login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Authentication",
+          "file": "auth/login.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "admin can log in with valid credentials",
+              "ok": true,
+              "tags": [
+                "auth",
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9141,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:42:53.998Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-76d52001f1dd66b611cd",
+              "file": "auth/login.spec.ts",
+              "line": 15,
+              "column": 7
+            },
+            {
+              "title": "login is rejected with an invalid password",
+              "ok": true,
+              "tags": [
+                "auth",
+                "regression",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6442,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:42:54.000Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-50a6220c14a4121d7bef",
+              "file": "auth/login.spec.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "login is rejected for an unknown user",
+              "ok": true,
+              "tags": [
+                "auth",
+                "regression",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5623,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:00.983Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-e02f5ff54c149653aa6f",
+              "file": "auth/login.spec.ts",
+              "line": 27,
+              "column": 7
+            },
+            {
+              "title": "username and password are required",
+              "ok": true,
+              "tags": [
+                "auth",
+                "regression",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4786,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:03.609Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-d418ffa662e457d0b2a9",
+              "file": "auth/login.spec.ts",
+              "line": 32,
+              "column": 7
+            },
+            {
+              "title": "user can log out and the session is invalidated",
+              "ok": true,
+              "tags": [
+                "auth",
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9525,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:06.620Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-3672c43d6545f3b1f89e",
+              "file": "auth/login.spec.ts",
+              "line": 39,
+              "column": 7
+            },
+            {
+              "title": "protected pages redirect anonymous users to login",
+              "ok": true,
+              "tags": [
+                "auth",
+                "regression",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5966,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:08.414Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "231ca1f0f4db3e4958c3-b22e9ed8b26f39523e85",
+              "file": "auth/login.spec.ts",
+              "line": 48,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "demo\\failure-demo.spec.ts",
+      "file": "demo/failure-demo.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Reporting demo",
+          "file": "demo/failure-demo.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "intentional failure captures screenshot, video and trace",
+              "ok": true,
+              "tags": [
+                "demo"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Set RUN_FAILURE_DEMO=true to run the failure demo",
+                      "location": {
+                        "file": "D:\\Orange HRM\\tests\\demo\\failure-demo.spec.ts",
+                        "line": 9,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:14.391Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8edb4a3df472c1786f4e-9d1222b94173a5497533",
+              "file": "demo/failure-demo.spec.ts",
+              "line": 11,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e\\employee-lifecycle.spec.ts",
+      "file": "e2e/employee-lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Employee lifecycle",
+          "file": "e2e/employee-lifecycle.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "create → role validation → update → delete",
+              "ok": true,
+              "tags": [
+                "e2e",
+                "employee",
+                "rbac",
+                "auth",
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 43448,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "1. Authentication: admin session is active",
+                          "duration": 3042
+                        },
+                        {
+                          "title": "2. Creation: admin adds employee with login details",
+                          "duration": 10505
+                        },
+                        {
+                          "title": "3. Role validation: user is provisioned as an enabled ESS user",
+                          "duration": 1701
+                        },
+                        {
+                          "title": "4. Role validation: employee logs in with restricted, self-service access",
+                          "duration": 8248
+                        },
+                        {
+                          "title": "5. Update: admin edits personal details",
+                          "duration": 7212
+                        },
+                        {
+                          "title": "6. Update: employee sees the change in My Info",
+                          "duration": 2274
+                        },
+                        {
+                          "title": "7. Deletion: admin deletes the employee",
+                          "duration": 4097
+                        },
+                        {
+                          "title": "8. Deletion: deleted employee can no longer log in",
+                          "duration": 1982
+                        },
+                        {
+                          "title": "9. Admin session is unaffected",
+                          "duration": 933
+                        }
+                      ],
+                      "startTime": "2026-10-30T17:43:14.422Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e0b78a095d1464f80a9-7937ebd20d50ce99d48c",
+              "file": "e2e/employee-lifecycle.spec.ts",
+              "line": 16,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "employee\\employee-create.spec.ts",
+      "file": "employee/employee-create.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Employee creation",
+          "file": "employee/employee-create.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "admin can add an employee and find it in the PIM list",
+              "ok": true,
+              "tags": [
+                "employee",
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 15392,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "create employee via Add Employee form",
+                          "duration": 8711
+                        },
+                        {
+                          "title": "personal details show the saved data",
+                          "duration": 1605
+                        },
+                        {
+                          "title": "employee is searchable in the PIM list",
+                          "duration": 2080
+                        }
+                      ],
+                      "startTime": "2026-10-30T17:43:16.175Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3a7e708a9bc7c2c0b110-1032fbe89b6e79d05953",
+              "file": "employee/employee-create.spec.ts",
+              "line": 7,
+              "column": 7
+            },
+            {
+              "title": "first and last name are mandatory",
+              "ok": true,
+              "tags": [
+                "employee",
+                "regression",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8428,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:31.591Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3a7e708a9bc7c2c0b110-3478e6f75819e94768f4",
+              "file": "employee/employee-create.spec.ts",
+              "line": 39,
+              "column": 7
+            },
+            {
+              "title": "employee id must be unique",
+              "ok": true,
+              "tags": [
+                "employee",
+                "regression",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6909,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:40.033Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3a7e708a9bc7c2c0b110-aefe3f35c0830038e192",
+              "file": "employee/employee-create.spec.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "login details enforce matching passwords",
+              "ok": true,
+              "tags": [
+                "employee",
+                "regression",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5734,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:46.954Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3a7e708a9bc7c2c0b110-e388a1297190ce73d059",
+              "file": "employee/employee-create.spec.ts",
+              "line": 57,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "employee\\employee-delete.spec.ts",
+      "file": "employee/employee-delete.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Employee deletion",
+          "file": "employee/employee-delete.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "admin can delete an employee from the PIM list",
+              "ok": true,
+              "tags": [
+                "employee",
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7538,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:52.713Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "91f665c82a80407bc742-c6f625ee69b990baa14d",
+              "file": "employee/employee-delete.spec.ts",
+              "line": 5,
+              "column": 7
+            },
+            {
+              "title": "cancelling the confirmation keeps the employee",
+              "ok": true,
+              "tags": [
+                "employee",
+                "regression",
+                "negative"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12299,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:43:57.920Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "91f665c82a80407bc742-47544482908697909d51",
+              "file": "employee/employee-delete.spec.ts",
+              "line": 21,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "employee\\employee-update.spec.ts",
+      "file": "employee/employee-update.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Employee update",
+          "file": "employee/employee-update.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "admin can update personal details and changes persist",
+              "ok": true,
+              "tags": [
+                "employee",
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 13331,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "values persist after reload",
+                          "duration": 3542
+                        }
+                      ],
+                      "startTime": "2026-10-30T17:44:00.277Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f3da9660624e42b7280-0338c9966fcbc9888968",
+              "file": "employee/employee-update.spec.ts",
+              "line": 7,
+              "column": 7
+            },
+            {
+              "title": "renamed employee is reflected in the PIM list",
+              "ok": true,
+              "tags": [
+                "employee",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11923,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:44:10.279Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f3da9660624e42b7280-658615588381a36c1b93",
+              "file": "employee/employee-update.spec.ts",
+              "line": 25,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "rbac\\role-access.spec.ts",
+      "file": "rbac/role-access.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Role-based access control",
+          "file": "rbac/role-access.spec.ts",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "admin sees every module in the main menu",
+              "ok": true,
+              "tags": [
+                "rbac",
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5092,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-30T17:44:13.634Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "49b59e5b134d8fe81f33-9fdd8abc3b9c1b5480d0",
+              "file": "rbac/role-access.spec.ts",
+              "line": 8,
+              "column": 7
+            }
+          ],
+          "suites": [
+            {
+              "title": "ESS user",
+              "file": "rbac/role-access.spec.ts",
+              "line": 13,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "sees only self-service modules",
+                  "ok": true,
+                  "tags": [
+                    "rbac",
+                    "smoke",
+                    "regression"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 9889,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-10-30T17:44:18.740Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "49b59e5b134d8fe81f33-40463a539e123643479b",
+                  "file": "rbac/role-access.spec.ts",
+                  "line": 14,
+                  "column": 9
+                },
+                {
+                  "title": "is blocked from Admin > System Users by direct URL",
+                  "ok": true,
+                  "tags": [
+                    "rbac",
+                    "regression",
+                    "negative"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 9290,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-10-30T17:44:22.252Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "49b59e5b134d8fe81f33-99c0b9c52c5e42f8d54b",
+                  "file": "rbac/role-access.spec.ts",
+                  "line": 27,
+                  "column": 11
+                },
+                {
+                  "title": "is blocked from PIM > Add Employee by direct URL",
+                  "ok": true,
+                  "tags": [
+                    "rbac",
+                    "regression",
+                    "negative"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 9853,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-10-30T17:44:28.651Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "49b59e5b134d8fe81f33-a505838442ac6280cdbd",
+                  "file": "rbac/role-access.spec.ts",
+                  "line": 27,
+                  "column": 11
+                },
+                {
+                  "title": "is denied by the admin API",
+                  "ok": true,
+                  "tags": [
+                    "rbac",
+                    "regression",
+                    "negative"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 9457,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-10-30T17:44:31.567Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "49b59e5b134d8fe81f33-a1ed27a1cb8bc6b58228",
+                  "file": "rbac/role-access.spec.ts",
+                  "line": 36,
+                  "column": 9
+                },
+                {
+                  "title": "can view own profile in My Info",
+                  "ok": true,
+                  "tags": [
+                    "rbac",
+                    "regression"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 90000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 11541,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-10-30T17:44:38.519Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "49b59e5b134d8fe81f33-481d85bc823b84e048d9",
+                  "file": "rbac/role-access.spec.ts",
+                  "line": 43,
+                  "column": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-30T17:42:40.347Z",
+    "duration": 130258.70000000001,
+    "expected": 22,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

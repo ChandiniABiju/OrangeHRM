@@ -1,0 +1,70 @@
+<testsuites id="" name="" tests="23" failures="0" skipped="1" errors="0" time="130.2587">
+<testsuite name="setup\auth.setup.ts" timestamp="2026-10-30T17:42:40.650Z" hostname="setup" tests="1" failures="0" skipped="0" time="5.998" errors="0">
+<testcase name="authenticate as admin" classname="setup\auth.setup.ts" time="5.998">
+</testcase>
+</testsuite>
+<testsuite name="auth\login.spec.ts" timestamp="2026-10-30T17:42:40.650Z" hostname="chromium" tests="6" failures="0" skipped="0" time="41.483" errors="0">
+<testcase name="Authentication › admin can log in with valid credentials" classname="auth\login.spec.ts" time="9.141">
+</testcase>
+<testcase name="Authentication › login is rejected with an invalid password" classname="auth\login.spec.ts" time="6.442">
+</testcase>
+<testcase name="Authentication › login is rejected for an unknown user" classname="auth\login.spec.ts" time="5.623">
+</testcase>
+<testcase name="Authentication › username and password are required" classname="auth\login.spec.ts" time="4.786">
+</testcase>
+<testcase name="Authentication › user can log out and the session is invalidated" classname="auth\login.spec.ts" time="9.525">
+</testcase>
+<testcase name="Authentication › protected pages redirect anonymous users to login" classname="auth\login.spec.ts" time="5.966">
+</testcase>
+</testsuite>
+<testsuite name="demo\failure-demo.spec.ts" timestamp="2026-10-30T17:42:40.650Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Reporting demo › intentional failure captures screenshot, video and trace" classname="demo\failure-demo.spec.ts" time="0">
+<properties>
+<property name="skip" value="Set RUN_FAILURE_DEMO=true to run the failure demo">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="e2e\employee-lifecycle.spec.ts" timestamp="2026-10-30T17:42:40.650Z" hostname="chromium" tests="1" failures="0" skipped="0" time="43.448" errors="0">
+<testcase name="Employee lifecycle › create → role validation → update → delete" classname="e2e\employee-lifecycle.spec.ts" time="43.448">
+</testcase>
+</testsuite>
+<testsuite name="employee\employee-create.spec.ts" timestamp="2026-10-30T17:42:40.650Z" hostname="chromium" tests="4" failures="0" skipped="0" time="36.463" errors="0">
+<testcase name="Employee creation › admin can add an employee and find it in the PIM list" classname="employee\employee-create.spec.ts" time="15.392">
+</testcase>
+<testcase name="Employee creation › first and last name are mandatory" classname="employee\employee-create.spec.ts" time="8.428">
+</testcase>
+<testcase name="Employee creation › employee id must be unique" classname="employee\employee-create.spec.ts" time="6.909">
+</testcase>
+<testcase name="Employee creation › login details enforce matching passwords" classname="employee\employee-create.spec.ts" time="5.734">
+</testcase>
+</testsuite>
+<testsuite name="employee\employee-delete.spec.ts" timestamp="2026-10-30T17:42:40.650Z" hostname="chromium" tests="2" failures="0" skipped="0" time="19.837" errors="0">
+<testcase name="Employee deletion › admin can delete an employee from the PIM list" classname="employee\employee-delete.spec.ts" time="7.538">
+</testcase>
+<testcase name="Employee deletion › cancelling the confirmation keeps the employee" classname="employee\employee-delete.spec.ts" time="12.299">
+</testcase>
+</testsuite>
+<testsuite name="employee\employee-update.spec.ts" timestamp="2026-10-30T17:42:40.650Z" hostname="chromium" tests="2" failures="0" skipped="0" time="25.254" errors="0">
+<testcase name="Employee update › admin can update personal details and changes persist" classname="employee\employee-update.spec.ts" time="13.331">
+</testcase>
+<testcase name="Employee update › renamed employee is reflected in the PIM list" classname="employee\employee-update.spec.ts" time="11.923">
+</testcase>
+</testsuite>
+<testsuite name="rbac\role-access.spec.ts" timestamp="2026-10-30T17:42:40.650Z" hostname="chromium" tests="6" failures="0" skipped="0" time="55.122" errors="0">
+<testcase name="Role-based access control › admin sees every module in the main menu" classname="rbac\role-access.spec.ts" time="5.092">
+</testcase>
+<testcase name="Role-based access control › ESS user › sees only self-service modules" classname="rbac\role-access.spec.ts" time="9.889">
+</testcase>
+<testcase name="Role-based access control › ESS user › is blocked from Admin &gt; System Users by direct URL" classname="rbac\role-access.spec.ts" time="9.29">
+</testcase>
+<testcase name="Role-based access control › ESS user › is blocked from PIM &gt; Add Employee by direct URL" classname="rbac\role-access.spec.ts" time="9.853">
+</testcase>
+<testcase name="Role-based access control › ESS user › is denied by the admin API" classname="rbac\role-access.spec.ts" time="9.457">
+</testcase>
+<testcase name="Role-based access control › ESS user › can view own profile in My Info" classname="rbac\role-access.spec.ts" time="11.541">
+</testcase>
+</testsuite>
+</testsuites>
