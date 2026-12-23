@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 type Scope = Page | Locator;
 
@@ -30,8 +30,17 @@ export function selectedOptionByLabel(scope: Scope, label: string): Locator {
 
 /** Opens a custom `oxd-select` dropdown and picks an option by its exact text. */
 export async function chooseOption(scope: Scope, label: string, option: string): Promise<void> {
-  await fieldGroup(scope, label).locator('.oxd-select-text').click();
-  await pageOf(scope).locator('.oxd-select-dropdown').getByRole('option', { name: option, exact: true }).click();
+  const group = fieldGroup(scope, label);
+  await expect(group).toHaveCount(1);
+  await expect(group).toBeVisible();
+  await group.locator('.oxd-select-text').click();
+
+  const dropdown = pageOf(scope).locator('.oxd-select-dropdown:visible');
+  await expect(dropdown).toHaveCount(1);
+  const target = dropdown.getByRole('option', { name: option, exact: true });
+  await expect(target).toBeVisible();
+  await target.click();
+  await expect(selectedOptionByLabel(scope, label)).toHaveText(option);
 }
 
 /** Clears and types into an input; OrangeHRM inputs keep stale values with plain fill() on some fields. */

@@ -6,23 +6,23 @@ End-to-end test automation for the **employee lifecycle** in [OrangeHRM](https:/
 |---|---|
 | Authentication | Valid login, invalid password, unknown user, required fields, logout + session invalidation, anonymous redirect |
 | Employee creation | Create via PIM (with/without login details), PIM list verification, mandatory fields, unique Employee Id, password confirmation |
-| Role-based validation | Admin vs ESS menu, ESS blocked from admin pages by URL (`Credential Required`), ESS gets `403` from admin API, ESS can see own profile in My Info |
+| Role-based validation | Admin vs ESS menu, ESS receives OrangeHRM's `Credential Required` page message on restricted direct URLs, ESS gets `403` from admin API, ESS can see own profile in My Info |
 | Employee update | Personal details (middle name, Other Id, licence, nationality, marital status, gender) persisted after reload; rename reflected in PIM list |
 | Employee deletion | Delete from PIM list, cancel keeps record, API confirms removal, deleted employee can no longer log in |
 | **E2E lifecycle** | One journey: admin login → create employee + ESS login → verify role → employee logs in with restricted access → admin updates → employee sees update → admin deletes → employee login rejected |
 
-**Result:** 21 tests plus 1 setup, all passing on Chromium (≈2 min). The `@smoke` subset also passes on Firefox.
+**Result:** 21 tests plus 1 setup. The default `chromium` project launches installed Google Chrome; the Playwright-bundled Chromium executable is not used.
 
 ---
 
 ## 1. Setup
 
-**Prerequisites:** Node.js ≥ 18 (developed on Node 24), and Git.
+**Prerequisites:** Node.js ≥ 18 (developed on Node 24), Git, and Google Chrome installed.
 
 ```bash
 git clone <repo-url> orangehrm-playwright && cd orangehrm-playwright
 npm ci                                  # install dependencies from the lock file
-npx playwright install chromium firefox # install browsers (add --with-deps on Linux CI)
+npx playwright install firefox webkit     # install only if selecting those optional projects
 ```
 
 No further configuration is needed for the public demo; its credentials are already in `env/.env.qa`.
@@ -46,7 +46,7 @@ Filters can be combined, and anything after `--` goes to Playwright:
 
 ```bash
 npx cross-env TEST_ENV=staging playwright test --grep "@rbac" --grep-invert "@negative"
-npm run test:smoke -- --project=firefox
+npx cross-env BROWSERS=firefox playwright test --grep @smoke
 npx playwright test tests/e2e --headed
 ```
 
@@ -93,7 +93,7 @@ npx cross-env RUN_FAILURE_DEMO=true playwright test --grep @demo
 ## 4. Key design decisions
 
 **Page Object Model with composition.**
-- Every page extends `BasePage`. It provides `open()`, a SPA-aware `waitForReady()` that waits for OrangeHRM's loaders, and the shared `SideMenu`, `TopBar` and `Toast` components.
+- Every page extends `BasePage`. It provides `open()` and the shared `SideMenu`, `TopBar` and `Toast` components. Page-specific readiness is checked through the content under test instead of waiting for every global spinner to disappear.
 - Widgets that repeat across pages, such as the data table, confirm dialog and `oxd-select` dropdowns, are separate components rather than being duplicated in each page.
 - Page objects expose intent-level methods (`create(employee)`, `deleteById(id)`, `update(changes)`). Assertions about business outcomes stay in the specs.
 

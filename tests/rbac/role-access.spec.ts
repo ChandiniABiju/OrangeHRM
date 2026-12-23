@@ -29,7 +29,12 @@ test.describe('Role-based access control', { tag: Tag.rbac }, () => {
         const ess = await loginAs(data.login!.username, data.login!.password);
 
         await ess.page.goto(route);
-        await expect(ess.page.getByText(Messages.credentialRequired)).toBeVisible();
+        await expect(
+          ess.page.getByText(Messages.credentialRequired, { exact: true }),
+        ).toBeVisible();
+        for (const module of AdminOnlyModules) {
+          await expect(ess.dashboardPage.sideMenu.item(module)).toHaveCount(0);
+        }
       });
     }
 

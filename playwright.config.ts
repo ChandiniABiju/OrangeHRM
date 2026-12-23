@@ -2,7 +2,7 @@ import { defineConfig, devices, type Project } from '@playwright/test';
 import { env, ADMIN_STORAGE_STATE } from './config/env';
 
 const browserDevices: Record<string, Project['use']> = {
-  chromium: devices['Desktop Chrome'],
+  chromium: { ...devices['Desktop Chrome'], channel: 'chrome' },
   firefox: devices['Desktop Firefox'],
   webkit: devices['Desktop Safari'],
 };
@@ -44,7 +44,11 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'setup', testMatch: /.*\.setup\.ts/, use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+    },
     ...browserProjects,
   ],
 });

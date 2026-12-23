@@ -10,7 +10,7 @@ test.describe('Employee update', { tag: Tag.employee }, () => {
     testData,
   }) => {
     const { empNumber } = await testData.createEmployee();
-    const changes = buildPersonalDetailsUpdate();
+    const changes = { ...buildPersonalDetailsUpdate(), nationality: 'Canadian' };
 
     await personalDetailsPage.openFor(empNumber);
     await personalDetailsPage.update(changes);

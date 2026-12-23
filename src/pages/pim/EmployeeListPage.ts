@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { BasePage } from '../BasePage';
-import { Routes } from '@constants/routes';
+import { ApiRoutes, Routes } from '@constants/routes';
 import { Messages } from '@constants/messages';
 import { inputByLabel } from '@components/FormControls';
 import { DataTable } from '@components/DataTable';
@@ -28,7 +28,24 @@ export class EmployeeListPage extends BasePage {
   async searchById(employeeId: string): Promise<void> {
     await this.employeeIdFilter.fill(employeeId);
     await this.searchButton.click();
-    await this.waitForReady();
+  }
+
+  async open(): Promise<void> {
+    const initialResults = this.page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname.endsWith(ApiRoutes.employees) &&
+        response.request().method() === 'GET' &&
+        !url.searchParams.has('employeeId') &&
+        !url.searchParams.has('nameOrId')
+      );
+    });
+    await super.open();
+    const response = await initialResults;
+    if (!response.ok()) {
+      throw new Error(`Employee list failed to load: HTTP ${response.status()}`);
+    }
+    await expect(this.table.recordCount).toContainText(/\(\d+\) Records Found/);
   }
 
   rowFor = (employeeId: string) => this.table.rowContaining(employeeId);

@@ -13,6 +13,7 @@ test.describe('Employee creation', { tag: Tag.employee }, () => {
     const employee = buildEmployee({ middleName: 'Auto' });
 
     const empNumber = await test.step('create employee via Add Employee form', async () => {
+      testData.trackEmployeeId(employee.employeeId);
       const id = await addEmployeePage.create(employee);
       testData.track(id);
       return id;

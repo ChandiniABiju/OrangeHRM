@@ -4,6 +4,7 @@ export class Toast {
   constructor(private readonly page: Page) {}
 
   async expectMessage(message: string): Promise<void> {
-    await expect(this.page.locator('.oxd-toast').filter({ hasText: message }).first()).toBeVisible();
+    const toast = this.page.locator('.oxd-toast').filter({ hasText: message }).first();
+    await expect(toast).toBeVisible();
   }
 }

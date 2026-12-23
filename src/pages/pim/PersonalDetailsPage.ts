@@ -51,7 +51,6 @@ export class PersonalDetailsPage extends BasePage {
   /** Form values are fetched after render; wait until the first name is populated. */
   async waitForLoaded(): Promise<void> {
     await expect(this.heading).toBeVisible();
-    await this.waitForReady();
     await expect(this.firstName).not.toHaveValue('');
   }
 
@@ -72,8 +71,11 @@ export class PersonalDetailsPage extends BasePage {
     if (data.nationality) await chooseOption(this.form, 'Nationality', data.nationality);
     if (data.maritalStatus) await chooseOption(this.form, 'Marital Status', data.maritalStatus);
     if (data.gender) await this.genderRadio(data.gender).check({ force: true });
-    await this.saveButton.click();
-    await this.toast.expectMessage(Messages.toast.updated);
+    await Promise.all([
+      this.saveButton.click(),
+      this.toast.expectMessage(Messages.toast.updated),
+    ]);
+    await this.expectDetails(data);
   }
 
   async expectDetails(data: PersonalDetailsUpdate): Promise<void> {

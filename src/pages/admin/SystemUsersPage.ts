@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { BasePage } from '../BasePage';
-import { Routes } from '@constants/routes';
+import { ApiRoutes, Routes } from '@constants/routes';
 import { inputByLabel } from '@components/FormControls';
 import { DataTable } from '@components/DataTable';
 
@@ -25,7 +25,23 @@ export class SystemUsersPage extends BasePage {
   async searchByUsername(username: string): Promise<void> {
     await this.usernameFilter.fill(username);
     await this.searchButton.click();
-    await this.waitForReady();
+  }
+
+  async open(): Promise<void> {
+    const initialResults = this.page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname.endsWith(ApiRoutes.users) &&
+        response.request().method() === 'GET' &&
+        !url.searchParams.has('username')
+      );
+    });
+    await super.open();
+    const response = await initialResults;
+    if (!response.ok()) {
+      throw new Error(`System users list failed to load: HTTP ${response.status()}`);
+    }
+    await expect(this.table.recordCount).toContainText(/\(\d+\) Records Found/);
   }
 
   /** Returns column -> value for the single row matching the username. */
